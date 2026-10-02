@@ -1,6 +1,7 @@
 ---
 title: Local AI Testing Lab
 description: A local teaching lab for testing AI outputs with synthetic cases and human review
+ms.date: 2026-10-02
 ---
 
 ## Local AI Testing Lab
@@ -21,6 +22,33 @@ Human review is required, including when structured checks pass.
 > This is an unauthenticated teaching lab, not a production service. Use synthetic
 > data only. Keep host access bound to loopback; never publish it on `0.0.0.0` or
 > expose it directly to the internet. No real money is moved.
+
+## Why this lab was built
+
+Fluent answers and valid JSON can still be wrong. The lab lets you practice the
+evidence loop: define a contract, propose cases, review the oracle, run controlled
+checks, inspect actual results, and retain evidence. AI helps explore possibilities;
+it is not the authority on correctness. Software, model, security, usability, and
+accessibility evidence remain separate. Read [docs/WHY_THIS_LAB.md](docs/WHY_THIS_LAB.md)
+for the design rationale and implemented-versus-simulated scope.
+
+## Getting started
+
+* [docs/WHY_THIS_LAB.md](docs/WHY_THIS_LAB.md) explains the purpose and learning design.
+* [docs/USER_GUIDE.md](docs/USER_GUIDE.md) provides a numbered screenshot tour, no-model and real-model paths, result interpretation, and a 45-minute workshop.
+* [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) provides official installer links, platform-specific setup, ten steps with checkpoints, and troubleshooting.
+* [Local Help & setup](http://localhost:8091/help) provides copyable instructions and searchable help after the stack is running; it does not run commands.
+
+The localhost link opens your own machine, not a hosted lab. Without Docker or
+weights, open [AI_Testing_Preview.html](AI_Testing_Preview.html) or
+[AI_Testing_Field_Guide.html](AI_Testing_Field_Guide.html) locally for their
+self-contained browser exercises. Portal and API-backed workflows need the stack.
+
+![Local AI Testing Lab home navigation and title](app/static/screenshots/01-home.png)
+
+Illustrative screenshot, captured 2026-10-02: a preview of the home page, not live
+or current telemetry. Any displayed records are synthetic; navigation and runtime
+state may differ in your checkout. The user guide contains the full screenshot tour.
 
 ## Source hosting is not live hosting
 

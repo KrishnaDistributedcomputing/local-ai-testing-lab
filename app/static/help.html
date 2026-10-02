@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Install the Local AI Testing Lab, explore without model weights, run a first evaluation, and troubleshoot safely with step-by-step help and screenshots.">
+  <title>Help &amp; setup | Local AI Testing Lab</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/help.css">
+  <script type="module" src="/static/help.mjs"></script>
+</head>
+<body class="help-page">
+  <a class="portal-skip" href="#main">Skip to help content</a>
+  <nav class="portal-nav" aria-label="Portal navigation"><a href="/">Home</a><a href="/#ai-evidence">Techniques</a><a href="/models">LLM matrix</a><a href="/guides/field-guide">Field guide</a><a href="/guides/preview">Quick preview</a><a href="/help" aria-current="page">Help &amp; setup</a></nav>
+  <header class="masthead" id="top"><div class="header-inner">
+    <p class="eyebrow">A practical companion / No AI experience needed</p>
+    <h1>Start small. Learn by testing.</h1>
+    <p class="subtitle">Get the lab onto your computer, find your way around, and understand what your first result actually means.</p>
+    <p class="local-mark">Local only · Synthetic data · Human review</p>
+  </div></header>
+  <main id="main" tabindex="-1">
+    <section class="help-paths" aria-labelledby="paths-heading">
+      <h2 id="paths-heading">What would you like to do?</h2>
+      <div class="help-task-grid">
+        <a class="help-task" href="#install"><span class="eyebrow">01 / Set up</span><strong>First install</strong><span>From prerequisites to a ready local model.</span></a>
+        <a class="help-task" href="#explore"><span class="eyebrow">02 / Look around</span><strong>Explore without AI</strong><span>Read the guides and try browser demonstrations.</span></a>
+        <a class="help-task" href="#evaluate"><span class="eyebrow">03 / Keep evidence</span><strong>Run first evaluation</strong><span>Choose one case, run it, review the actual output.</span></a>
+        <a class="help-task" href="#troubleshoot"><span class="eyebrow">04 / Get unstuck</span><strong>Fix a problem</strong><span>Find help by symptom, error code, or task.</span></a>
+      </div>
+      <p class="help-note"><strong>This page is instructions, not an installer.</strong> It never starts services, downloads models, or runs a command. Copy buttons only copy text for you to review and run in your own terminal. It does not check whether your lab is running.</p>
+    </section>
+    <div class="help-layout">
+      <aside class="help-sidebar"><nav aria-label="On this page">
+        <h2>On this page</h2>
+        <a href="#before-you-start">Before you start</a><a href="#install">First install</a><a href="#readiness">Check readiness</a><a href="#explore">Explore without AI</a><a href="#evaluate">First evaluation</a><a href="#troubleshoot">Troubleshooting &amp; FAQ</a><a href="#glossary">Plain-language glossary</a><a href="#resources">More help</a>
+      </nav></aside>
+      <div class="help-content">
+        <section id="before-you-start" aria-labelledby="before-heading">
+          <p class="eyebrow">Know what you are installing</p><h2 id="before-heading">A learning lab, not a public service</h2>
+          <p>The browser talks to a local FastAPI app with SQLite storage and optional local Ollama inference. Docker runs these services and a small web proxy together. You do not need an API key or host Python for this setup.</p>
+          <div class="help-warning"><strong>No authentication. Keep it on loopback.</strong> Use only synthetic data, never secrets, personal information, or real financial details. Keep the host binding on <code>127.0.0.1</code>; do not change it to <code>0.0.0.0</code> or expose this lab or Ollama publicly. No real money is moved.</div>
+          <p><a href="https://github.com/KrishnaDistributedcomputing/local-ai-testing-lab">GitHub hosts the source code</a>, not a live lab. GitHub Pages cannot run FastAPI, SQLite, or Ollama. For an existing VM, use the SSH-tunnel instructions in the <a href="https://github.com/KrishnaDistributedcomputing/local-ai-testing-lab/blob/main/docs/DEPLOYMENT.md">deployment guide</a> rather than opening a public port.</p>
+          <figure class="help-shot"><a href="/static/screenshots/01-home.png"><img src="/static/screenshots/01-home.png" alt="Lab home with portal navigation, learning guides, and the local deployment status section" loading="lazy"></a><figcaption>Home: your starting point for guides, status, and the synthetic library. Illustrative screenshot · captured 2026-10-02 · not live status. Select the image for full size.</figcaption></figure>
+        </section>
+
+        <section id="install" aria-labelledby="install-heading">
+          <p class="eyebrow">Path 01 / Work in your terminal</p><h2 id="install-heading">First install, one step at a time</h2>
+          <p>Use <strong>PowerShell on Windows</strong> or <strong>Bash on Linux/macOS</strong>. Unless a step says otherwise, the same commands work in both. Run one block at a time and stop if a command fails. Allow time for image and model downloads; speed depends on your connection and hardware.</p>
+          <noscript><p class="help-note">All steps and FAQ answers are available without JavaScript. Select command text and copy it manually. FAQ summaries expand with keyboard or mouse; search and copy buttons require JavaScript.</p></noscript>
+          <p id="copy-status" class="help-copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <ol class="help-steps">
+            <li id="prerequisites"><h3>Install the prerequisites</h3>
+              <ul>
+                <li><a href="https://git-scm.com/downloads">Install Git</a> to download the source. Reopen your terminal after installation.</li>
+                <li><strong>Windows:</strong> install <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop</a> and follow its <a href="https://docs.docker.com/desktop/features/wsl/">WSL2 backend setup</a>. Start Docker Desktop and use Linux containers, not Windows containers.</li>
+                <li><strong>macOS:</strong> install <a href="https://docs.docker.com/desktop/setup/install/mac-install/">Docker Desktop for your Mac</a> (Apple silicon or Intel), then start it.</li>
+                <li><strong>Linux:</strong> follow the official <a href="https://docs.docker.com/engine/install/">Docker Engine installation</a> and <a href="https://docs.docker.com/compose/install/linux/">Compose plugin instructions</a> for your distribution. Ensure the Docker daemon is running.</li>
+              </ul>
+              <p>Use Compose v2 (<code>docker compose</code>). A practical starting allocation is <strong>4 CPUs, 8 GB of Docker memory, and 10 GB of free disk</strong>. These are suggestions, not certified minimums. The default model download is approximately 1 GB; images, caches, and larger models need additional space. Initial setup needs internet access. Node.js 22 is only needed for JavaScript tests.</p>
+              <div class="help-command"><div class="help-command-heading"><span>PowerShell / Bash · verify tools</span><button type="button" data-copy="command-tools" hidden>Copy tool checks</button></div><pre id="command-tools" tabindex="0" aria-label="Tool check commands"><code>git --version
+docker version
+docker compose version</code></pre></div>
+              <p class="help-check"><strong>Look for:</strong> Git and Compose version numbers, plus Docker client and server information. A daemon connection error means Docker is not ready yet; see <a href="#faq-docker">Docker help</a>.</p>
+            </li>
+            <li><h3>Download the source and enter its folder</h3>
+              <div class="help-command"><div class="help-command-heading"><span>PowerShell / Bash · new checkout</span><button type="button" data-copy="command-clone" hidden>Copy clone commands</button></div><pre id="command-clone" tabindex="0" aria-label="Clone repository commands"><code>git clone https://github.com/KrishnaDistributedcomputing/local-ai-testing-lab.git
+cd local-ai-testing-lab</code></pre></div>
+              <p>Already have the repository? Open a terminal in that existing folder instead of cloning over it. Run all remaining Compose commands from the repository root, where <code>compose.yaml</code> lives. Keep using the same checkout and Compose project so your saved data and models stay together.</p>
+            </li>
+            <li id="configuration"><h3>Use the defaults, or review optional settings</h3>
+              <p><strong>No configuration file is required for the default setup.</strong> The browser port is <code>8091</code> and the default model is <code>qwen2.5:1.5b</code>. Skip the optional copy below unless you need to change settings.</p>
+              <details><summary>Optional: make a local settings file</summary>
+                <p>Only copy if you do not already have <code>.env</code>; do not overwrite existing settings. Choose the command for your shell, then edit the copy in your editor.</p>
+                <div class="help-command"><div class="help-command-heading"><span>PowerShell only · preserve an existing file</span><button type="button" data-copy="command-config-ps" hidden>Copy PowerShell settings command</button></div><pre id="command-config-ps" tabindex="0" aria-label="Optional PowerShell settings command"><code>if (!(Test-Path .env)) { Copy-Item .env.example .env }</code></pre></div>
+                <div class="help-command"><div class="help-command-heading"><span>Bash only · preserve an existing file</span><button type="button" data-copy="command-config-bash" hidden>Copy Bash settings command</button></div><pre id="command-config-bash" tabindex="0" aria-label="Optional Bash settings command"><code>if [ ! -e .env ]; then cp .env.example .env; fi</code></pre></div>
+                <p><code>HOST_PORT</code> changes the loopback browser port; <code>APP_PORT</code> does not. <code>DEFAULT_MODEL</code> must be installed and allowlisted. <code>MODELS_TO_PULL</code> is space-separated; <code>ALLOWED_MODELS</code> is comma-separated and does not install anything. Keep local overrides and secrets out of Git.</p>
+                <p>Only <code>qwen2.5:1.5b</code> is provisioned by default. Other catalog entries may need a newer runtime than the pinned Ollama 0.5.4 and more resources. Read the deployment guide before changing models or <code>OLLAMA_IMAGE</code>.</p>
+              </details>
+              <div class="help-command"><div class="help-command-heading"><span>PowerShell / Bash · validate configuration</span><button type="button" data-copy="command-validate" hidden>Copy validation command</button></div><pre id="command-validate" tabindex="0" aria-label="Validate Compose configuration"><code>docker compose config --quiet</code></pre></div>
+              <p class="help-check"><strong>Look for:</strong> a successful return to the prompt without validation errors. This validates configuration; it does not start the lab.</p>
+            </li>
+            <li><h3>Build the application image</h3>
+              <div class="help-command"><div class="help-command-heading"><span>PowerShell / Bash</span><button type="button" data-copy="command-build" hidden>Copy build command</button></div><pre id="command-build" tabindex="0" aria-label="Build application image"><code>docker compose build app</code></pre></div>
+              <p>Wait for the build to complete successfully. If dependency downloads fail, check the network and your organization's approved certificate/proxy configuration. Do not disable TLS verification. The deployment guide explains approved HTTPS package-index configuration.</p>
+            </li>
+            <li id="provision"><h3>Stop runtime writers, then download the default model</h3>
+              <p class="help-warning"><strong>Do not skip the stop command, even on later model installs.</strong> Setup starts its own temporary Ollama server and writes the shared model volume. Runtime <code>app</code> and <code>ollama</code> must be stopped first so the two writers never run together.</p>
+              <div class="help-command"><div class="help-command-heading"><span>PowerShell / Bash · run in this order</span><button type="button" data-copy="command-provision" hidden>Copy provisioning commands</button></div><pre id="command-provision" tabindex="0" aria-label="Stop writers and provision model"><code>docker compose stop app ollama
+docker compose --profile setup run --rm model-pull</code></pre></div>
+              <p class="help-check"><strong>Look for:</strong> a successful model download and setup exiting successfully before continuing. If it fails, fix the issue and repeat this step. Setup installs <code>qwen2.5:1.5b</code> by default, not all LLMs in the matrix. Ordinary startup and browser actions do not install weights.</p>
+            </li>
+            <li><h3>Start the whole lab</h3>
+              <div class="help-command"><div class="help-command-heading"><span>PowerShell / Bash</span><button type="button" data-copy="command-start" hidden>Copy start commands</button></div><pre id="command-start" tabindex="0" aria-label="Start and inspect services"><code>docker compose up -d
+docker compose ps</code></pre></div>
+              <p>Start the whole stack, not only <code>app</code>: the <code>edge-proxy</code> serves the browser port. Wait for services to start, then open <a href="http://localhost:8091">http://localhost:8091</a>. If you changed <code>HOST_PORT</code>, use that port instead in every localhost URL.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="readiness" aria-labelledby="readiness-heading">
+          <p class="eyebrow">Confirm before you run</p><h2 id="readiness-heading">Is the lab ready for a model?</h2>
+          <ol>
+            <li>Open <a href="http://localhost:8091/health">localhost:8091/health</a>. This checks application liveness only.</li>
+            <li>Open <a href="http://localhost:8091/ready">localhost:8091/ready</a>. Read each component: database, static assets, Ollama access, and default-model inventory. A 503 response means at least one component needs attention.</li>
+            <li>On <a href="/#runtime">Home → Deployment status</a>, select <strong>Refresh</strong>. In the library, select <strong>Refresh models</strong> if needed.</li>
+          </ol>
+          <p>A healthy container or liveness response does not prove weights are installed. Readiness checks inventory, not successful inference or answer quality. Complete <a href="#evaluate">one real evaluation</a> next.</p>
+          <figure class="help-shot"><a href="/static/screenshots/02-readiness.png"><img src="/static/screenshots/02-readiness.png" alt="Deployment status showing separate readiness components for the local lab" loading="lazy"></a><figcaption>Read each readiness component rather than treating liveness as proof of model readiness. Illustrative screenshot · captured 2026-10-02 · not live status. Select for full size.</figcaption></figure>
+          <details><summary>Finished for now? Stop without deleting your work</summary>
+            <div class="help-command"><div class="help-command-heading"><span>PowerShell / Bash · keep data volumes</span><button type="button" data-copy="command-stop" hidden>Copy stop command</button></div><pre id="command-stop" tabindex="0" aria-label="Stop without deleting volumes"><code>docker compose down</code></pre></div>
+            <p>Never add <code>-v</code> unless you deliberately want to delete the database and downloaded model volumes. Start again with the start commands above. For backups and safe updates, follow the deployment guide; a browser export is not a database backup.</p>
+          </details>
+        </section>
+
+        <section id="explore" aria-labelledby="explore-heading">
+          <p class="eyebrow">Path 02 / No weights needed</p><h2 id="explore-heading">Explore without AI</h2>
+          <p>You can learn the concepts before downloading any model. If you already have the portal open, choose a path below. For a local portal without weights, follow the install steps but skip model provisioning; model readiness will remain incomplete and model actions will not work. Starting the stack does not download model weights.</p>
+          <div class="help-mini-grid">
+            <article><h3>A short guided introduction</h3><p>Read the <a href="/guides/preview">Quick preview</a> and try its four browser labs. These are teaching demonstrations, not live LLM responses.</p></article>
+            <article><h3>Go deeper into testing</h3><p>The <a href="/guides/field-guide">Field guide</a> explains the evidence loop. Its browser labs need JavaScript, not model weights or API keys. The source HTML can also be opened locally without Docker.</p></article>
+            <article><h3>Try a focused technique</h3><p>Visit <a href="/#ai-evidence">Techniques</a> and choose <a href="/techniques/agent-safety">Agent Safety</a> for a deterministic action-gate demo. Most samples are browser simulations; explicitly labeled model actions require Ollama.</p></article>
+            <article><h3>Inspect before running</h3><p>With the app running, browse the <a href="/#dataset">synthetic library</a>: 6 applications and 42 cases. Read contracts and expected outcomes without calling a model. The <a href="/models">LLM matrix</a> is guidance, not installation.</p></article>
+          </div>
+          <div class="help-gallery">
+            <figure class="help-shot"><a href="/static/screenshots/07-technique.png"><img src="/static/screenshots/07-technique.png" alt="A focused testing technique page with learning guidance and a hands-on sample" loading="lazy"></a><figcaption>Technique pages connect concepts to an explicit sample. Illustrative screenshot · captured 2026-10-02 · not live state. Select for full size.</figcaption></figure>
+            <figure class="help-shot"><a href="/static/screenshots/06-models.png"><img src="/static/screenshots/06-models.png" alt="Open-weight LLM matrix comparing model guidance, constraints, and local availability" loading="lazy"></a><figcaption>Catalog entries are not installed models or compatibility guarantees. Illustrative screenshot · captured 2026-10-02 · not live inventory. Select for full size.</figcaption></figure>
+          </div>
+        </section>
+
+        <section id="evaluate" aria-labelledby="evaluate-heading">
+          <p class="eyebrow">Path 03 / One case is enough to begin</p><h2 id="evaluate-heading">Run your first real evaluation</h2>
+          <p>First finish <a href="#readiness">readiness checks</a>. Use the <strong>synthetic library</strong>, not the “Model evaluations” request-only form: recording a request does not run inference.</p>
+          <ol class="help-steps">
+            <li><h3>Find one case</h3><p>Open <a href="/#dataset">Home → Synthetic test library</a>, reset filters if needed, and search for <code>expense-at-limit</code>. Start with one case; you can select up to four later.</p></li>
+            <li><h3>Read the rule before the answer</h3><p>Inspect the application contract, input, expected reference, and oracle explanation. The oracle tells you why an expected outcome follows from the synthetic rules. The model receives the contract and input, not the expected reference or oracle explanation.</p></li>
+            <li><h3>Select the case and installed model</h3><p>Check the case's selection box. In “Run and review selected cases,” choose installed <code>qwen2.5:1.5b</code>. If the list is empty, select <strong>Refresh models</strong> and follow <a href="#faq-model">missing-model help</a>.</p></li>
+            <li><h3>Run explicitly, then wait</h3><p>Select <strong>Run selected cases with local model</strong>. CPU inference can be slow; avoid starting concurrent runs. An error is not a passing result. Do not assume a dropped connection means nothing was saved or that a retry is harmless.</p></li>
+            <li><h3>Review the evidence, not just a badge</h3><p>In <a href="/#library-results-heading">Evaluation evidence</a>, compare actual output with the contract. Inspect each check's field, method, expected value, actual value, and status. Keep the model, case, dataset and prompt versions, latency, and your human assessment.</p></li>
+            <li><h3>Keep the genuine outcome</h3><p>A completed fail may be an honest model mistake, not an installation failure. A pass covers structured checks only, not semantic approval. Review every result, including passes. Use <strong>Export completed results JSON</strong> if needed; it contains completed results from the current browser session, not a complete database backup.</p></li>
+          </ol>
+          <div class="help-gallery">
+            <figure class="help-shot"><a href="/static/screenshots/03-library.png"><img src="/static/screenshots/03-library.png" alt="Synthetic library with case filters, search, case selection, and local model controls" loading="lazy"></a><figcaption>Find and select a synthetic case before you run it. Illustrative screenshot · captured 2026-10-02 · not live state. Select for full size.</figcaption></figure>
+            <figure class="help-shot"><a href="/static/screenshots/04-oracle.png"><img src="/static/screenshots/04-oracle.png" alt="Expanded synthetic case showing input, expected reference, and oracle explanation for review" loading="lazy"></a><figcaption>Inspect the oracle independently of any generated answer. Illustrative screenshot · captured 2026-10-02 · not live state. Select for full size.</figcaption></figure>
+          </div>
+          <figure class="help-shot"><a href="/static/screenshots/05-evaluation.png"><img src="/static/screenshots/05-evaluation.png" alt="Evaluation evidence view with actual model output and individual checks to review" loading="lazy"></a><figcaption>Evaluation evidence: examine the actual captured output and checks, not an assumed pass. Illustrative screenshot · captured 2026-10-02 · not a live run or a promise of the same result. Select for full size.</figcaption></figure>
+        </section>
+
+        <section id="troubleshoot" aria-labelledby="troubleshoot-heading">
+          <p class="eyebrow">Path 04 / Find the next useful check</p><h2 id="troubleshoot-heading">Troubleshooting &amp; FAQ</h2>
+          <p>Start with the symptom, then inspect evidence. Keep the loopback binding and internal Ollama network intact. Sanitize logs before sharing them.</p>
+          <div class="help-command"><div class="help-command-heading"><span>PowerShell / Bash · inspect recent service logs</span><button type="button" data-copy="command-logs" hidden>Copy diagnostic commands</button></div><pre id="command-logs" tabindex="0" aria-label="Inspect service status and logs"><code>docker compose ps -a
+docker compose logs --tail=100 app edge-proxy ollama</code></pre></div>
+          <div id="faq-controls" class="help-filters" hidden>
+            <label for="faq-search">Search help<input id="faq-search" type="search" placeholder="Try: 429, download, model missing" aria-controls="faq-list"></label>
+            <label for="faq-task">Filter by task<select id="faq-task" aria-controls="faq-list"><option value="">All tasks</option><option value="install">First install</option><option value="explore">Explore without AI</option><option value="evaluate">Run first evaluation</option><option value="fix">Fix a problem</option></select></label>
+            <button id="faq-reset" type="button">Clear filters</button>
+          </div>
+          <p id="faq-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <p id="faq-empty" class="help-note" hidden>No matching answers. Try fewer words or clear the filters. The installation steps and <a href="#resources">full guides</a> may also help.</p>
+          <div id="faq-list" class="help-faq">
+            <details id="faq-docker" data-tasks="install fix"><summary>Docker is unreachable or a command is not found</summary><p>Start Docker Desktop on Windows/macOS. On Windows, confirm WSL2 and Linux containers. On Linux, check that Docker Engine is running using the official installation guidance. Reopen your terminal after installing Git or Docker. Check allocated memory and disk, and rerun the <a href="#prerequisites">tool checks</a>. Compose v2 uses <code>docker compose</code>, not the older hyphenated command.</p></details>
+            <details id="faq-port" data-tasks="install fix"><summary>The browser cannot connect, or port 8091 is already in use</summary><p>Use <code>docker compose ps -a</code> to check <code>edge-proxy</code>, <code>app</code>, and <code>ollama</code>. Start the whole stack, not just the app. Confirm the browser port matches <code>HOST_PORT</code>. If another application owns it, choose an unused <code>HOST_PORT</code> in your local settings and run the <a href="#install">start step</a> again, then use the new URL. Do not change the loopback bind address. For a VM, check the SSH tunnel instead of opening a public port.</p></details>
+            <details id="faq-model" data-tasks="install evaluate fix"><summary>Model missing, empty model list, or readiness returns 503</summary><p>Read the components at <a href="http://localhost:8091/ready">/ready on the default port</a>. Check that Ollama is running and <code>DEFAULT_MODEL</code> is both installed and in <code>ALLOWED_MODELS</code>. Select <strong>Refresh models</strong> in the library. A model's presence in the matrix or allowlist does not install weights. Repeat <a href="#provision">provisioning with app and Ollama stopped</a>, using the same Compose project and model volume, then start the whole stack. Default setup installs only <code>qwen2.5:1.5b</code>.</p></details>
+            <details id="faq-download" data-tasks="install fix"><summary>The model download or package build failed</summary><p>Check download access, available disk, runtime compatibility, and setup output. Initial image, package, and model downloads need internet access. For package builds, use an approved HTTPS index and trusted certificate/proxy configuration from the deployment guide; never bypass TLS checks or put credentials in a URL. Stop runtime writers before retrying provisioning. Do not expose runtime Ollama to solve a network problem.</p></details>
+            <details id="faq-429" data-tasks="evaluate fix"><summary>429: the local inference slot is busy</summary><p>Another request may occupy the single local inference slot. Wait for it to finish before retrying. Do not click Run repeatedly or start concurrent batches. The default queue wait is 2 seconds; this is local capacity management, not an API-key billing limit.</p></details>
+            <details id="faq-504" data-tasks="evaluate fix"><summary>504: inference took too long</summary><p>Check CPU and memory pressure and recent Ollama/app logs. The default <code>LLM_TIMEOUT_SECONDS</code> is 180 seconds; CPU inference can be slow. Start with one case and the default small model. Review timeout configuration deliberately rather than repeatedly submitting work. A timeout is not a passing result; if the connection dropped, persistence may be unknown.</p></details>
+            <details id="faq-502" data-tasks="evaluate fix"><summary>502 or 503: runtime, model, or output problem</summary><p>Inspect logs and readiness, installed weights, model/runtime compatibility, and any output validation error. A rejected or malformed model output is different from an unavailable runtime. Catalog entries can require a newer Ollama than the pinned 0.5.4. Keep the error evidence; do not substitute a canned response or weaken checks just to display a pass.</p></details>
+            <details id="faq-fail" data-tasks="evaluate explore fix"><summary>My evaluation failed. Is the lab broken?</summary><p>Not necessarily. A completed run can report a genuine wrong model answer. Compare actual output to the synthetic contract and inspect each check. Natural-language heuristics can produce false positives and miss errors. <a href="#glossary">Pass, fail, and needs human review</a> describe checks, not automatic approval. Request errors are not completed passing evaluations.</p></details>
+            <details id="faq-export" data-tasks="evaluate fix"><summary>Export was clicked but no JSON file downloaded</summary><p>Export includes completed results from this browser page session only. Embedded-browser download behavior is unverified; try a regular browser. Switching browsers does not transfer the current page's results, so keep the existing evidence visible and do not rerun blindly. Check that you have completed results before exporting. An export is not a complete database backup.</p></details>
+            <details id="faq-no-ai" data-tasks="explore install"><summary>Can I use the lab without AI, weights, or an API key?</summary><p>Yes: the guides and deterministic browser demonstrations do not require model weights or API keys. JavaScript is needed for interactive samples; readable guide text remains available without it. The library needs the app running to load cases, but inspection needs no inference. Only explicitly labeled model actions call local Ollama. See <a href="#explore">Explore without AI</a>.</p></details>
+            <details id="faq-data" data-tasks="install fix"><summary>My saved data or models seem to have disappeared</summary><p>Check the Compose project name and volume selection before deleting anything. A different project can use empty volumes. <code>app-data</code> holds SQLite and <code>model-data</code> holds weights; actual volume names depend on the project. Do not use <code>down -v</code> as a repair. Follow the deployment guide for private backups while writers are stopped.</p></details>
+            <details id="faq-public" data-tasks="install explore"><summary>Can I share a public URL or run the lab on GitHub Pages?</summary><p>No: the lab has no authentication and is not a production service. GitHub is source hosting, not a runtime for FastAPI, SQLite, and Ollama. Keep host access on loopback. For an existing remote VM, use the documented authenticated SSH tunnel; do not open port 8091 publicly.</p></details>
+          </div>
+        </section>
+
+        <section id="glossary" aria-labelledby="glossary-heading">
+          <p class="eyebrow">The words behind the checks</p><h2 id="glossary-heading">A plain-language glossary</h2>
+          <dl class="help-glossary">
+            <dt>Oracle</dt><dd>The independent rule-based reference used to judge an output. Here it follows a synthetic application contract, not a model's opinion or a production policy.</dd>
+            <dt>Schema</dt><dd>The required shape of data: fields, types, and constraints. Passing a JSON schema check does not prove the answer is correct.</dd>
+            <dt>Groundedness</dt><dd>Whether claims are supported by the supplied evidence. Fluent wording is not proof; compare each claim to its source and allow “unknown” when evidence is missing.</dd>
+            <dt>Pass</dt><dd>The reported structured reference checks passed, using typed equality or the stated numeric tolerance. This is not semantic approval or permission to act.</dd>
+            <dt>Fail</dt><dd>At least one completed check failed. Inspect the actual output and method to decide what went wrong. A request error is not a successful evaluation.</dd>
+            <dt>Needs human review</dt><dd>Meaning is not automatically scored as a pass. A person must compare the response with the contract and evidence. Every result requires human review, including a pass.</dd>
+          </dl>
+        </section>
+
+        <section id="resources" aria-labelledby="resources-heading">
+          <p class="eyebrow">Keep learning</p><h2 id="resources-heading">More help, from the source</h2>
+          <ul class="help-resources">
+            <li><a href="https://github.com/KrishnaDistributedcomputing/local-ai-testing-lab/blob/main/docs/USER_GUIDE.md">Full user guide on GitHub</a> — longer walkthroughs and screenshot-based help.</li>
+            <li><a href="https://github.com/KrishnaDistributedcomputing/local-ai-testing-lab/blob/main/docs/DEPLOYMENT.md">Deployment guide on GitHub</a> — optional settings, SSH tunnels, updates, backups, and troubleshooting.</li>
+            <li><a href="https://github.com/KrishnaDistributedcomputing/local-ai-testing-lab">Source repository</a> — application code and tests, not a hosted runtime.</li>
+            <li><a href="https://docs.docker.com/get-started/">Official Docker getting-started guide</a> — container basics and platform-specific help.</li>
+          </ul>
+          <p>Screenshots throughout this page illustrate state captured on <strong>2026-10-02</strong>. They are not live status, model benchmarks, or promises of a passing run. Keep genuine outputs and failures as evidence; never replace them with fabricated success.</p>
+          <a href="#top">Back to the beginning ↑</a>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="portal-footer"><a href="/">Return to the lab</a><a href="/guides/field-guide">Read the field guide</a><span>Local learning · Evidence before confidence</span></footer>
+</body>
+</html>

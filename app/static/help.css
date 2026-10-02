@@ -1,0 +1,79 @@
+.help-page { --help-border: #c4d2cd; }
+.help-page [hidden] { display: none !important; }
+.help-page :focus-visible { outline: 3px solid #a84726; outline-offset: 4px; }
+.help-page main:focus { outline: none; }
+.help-page main, .help-page .header-inner { max-width: 1320px; }
+.help-page h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); }
+.help-page h3 { font-size: 1.14rem; }
+.help-page p, .help-page li, .help-page dd { overflow-wrap: anywhere; }
+.help-page li + li { margin-top: .65rem; }
+.help-paths { margin-bottom: 2.5rem; }
+.help-task-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+.help-task { display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem; border: 1px solid var(--help-border); border-top: 4px solid #176166; border-radius: .65rem; background: #fffef9; text-decoration: none; box-shadow: 0 3px 12px rgb(20 45 46 / 5%); }
+.help-task strong { font-size: 1.12rem; line-height: 1.4; text-decoration: underline; text-underline-offset: .2em; }
+.help-task > span:last-child { color: #3b5250; font-size: .92rem; }
+.help-task:hover { background: #eaf1eb; border-color: #176166; }
+.help-layout { display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.help-sidebar { position: sticky; top: 1rem; }
+.help-sidebar nav { display: flex; flex-direction: column; gap: .15rem; border: 1px solid var(--help-border); border-radius: .65rem; background: #fffef9; padding: 1rem; }
+.help-sidebar h2 { font-size: 1rem; margin-bottom: .65rem; }
+.help-sidebar a { display: block; font-size: .88rem; padding: .5rem .25rem; }
+.help-content { min-width: 0; }
+.help-content > section { margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--help-border); }
+.help-note, .help-warning, .help-check { padding: 1rem 1.15rem; border-radius: .35rem; line-height: 1.6; }
+.help-note { background: #e5eee8; border-left: 4px solid #176166; }
+.help-warning { background: #fff1da; border-left: 4px solid #a84726; margin: 1rem 0; }
+.help-check { background: #eaf1eb; font-size: .94rem; }
+.help-steps { padding-left: 1.8rem; }
+.help-steps > li { padding-left: .4rem; margin: 1.75rem 0; }
+.help-steps > li::marker { font-weight: 700; font-size: 1.2rem; color: #14565a; }
+.help-page details { border-radius: .5rem; background: #fffef9; border-color: var(--help-border); }
+.help-page summary { padding: .35rem 0; min-height: 44px; }
+.help-command { margin: 1.1rem 0; border-radius: .5rem; overflow: hidden; border: 1px solid #46635f; background: #1d3435; color: #f9f2e2; }
+.help-command-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .65rem; padding: .65rem 1rem; background: #284647; font-size: .82rem; }
+.help-command button { background: #f3f6f3; color: #163f40; font-weight: 600; font-size: .82rem; }
+.help-command pre { margin: 0; border-radius: 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+.help-copy-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.help-copy-feedback { padding: .6rem 1rem; margin: 0; background: #e5eee8; color: #193638; font-size: .9rem; }
+.help-mini-grid, .help-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.help-mini-grid article { padding: 1.1rem; background: #fffef9; border: 1px solid var(--help-border); border-radius: .5rem; }
+.help-mini-grid p:last-child { margin: 0; }
+.help-shot { margin: 1.5rem 0; border: 1px solid var(--help-border); border-radius: .5rem; overflow: hidden; background: #fffef9; }
+.help-shot a { display: block; }
+.help-shot a:focus-visible { outline-offset: -4px; }
+.help-shot img { display: block; width: 100%; max-width: 100%; height: auto; color: #193638; background: #e5eee8; }
+.help-shot figcaption { padding: .85rem 1rem; border-top: 1px solid var(--help-border); font-size: .85rem; color: #3b5250; line-height: 1.5; }
+.help-gallery .help-shot { margin-top: .5rem; }
+.help-filters { display: flex; align-items: end; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
+.help-filters label { flex: 1 1 200px; min-width: 0; }
+.help-filters input, .help-filters select { min-width: 0; }
+#faq-status { margin-top: .75rem; font-size: .9rem; }
+.help-faq { display: grid; gap: .7rem; }
+.help-glossary { display: grid; grid-template-columns: minmax(100px, 155px) minmax(0, 1fr); margin-top: 1.5rem; }
+.help-glossary dt, .help-glossary dd { margin: 0; padding: 1rem; border-top: 1px solid var(--help-border); }
+.help-glossary dt { font-weight: 700; background: #e5eee8; }
+.help-glossary dd { background: #fffef9; }
+.help-resources { padding-left: 1.3rem; }
+@media (max-width: 1050px) {
+  .help-task-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .help-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .help-sidebar { position: static; }
+  .help-sidebar nav { flex-direction: row; flex-wrap: wrap; gap: .5rem 1rem; }
+  .help-sidebar h2 { width: 100%; }
+}
+@media (max-width: 600px) {
+  .help-page main, .help-page .header-inner { padding: 1.5rem 1rem; }
+  .help-task-grid, .help-mini-grid, .help-gallery { grid-template-columns: minmax(0, 1fr); }
+  .help-steps { padding-left: 1.3rem; }
+  .help-steps > li { padding-left: .15rem; }
+  .help-glossary { grid-template-columns: minmax(0, 1fr); }
+  .help-glossary dd { border-top: 0; }
+  .help-filters > * { width: 100%; }
+}
+@media print {
+  .help-page .portal-nav, .help-sidebar, .help-filters, .help-command button, .help-page .portal-footer { display: none !important; }
+  .help-layout, .help-task-grid, .help-gallery { display: block; }
+  .help-page main { max-width: none; padding: 0; }
+  .help-content > section { break-inside: auto; }
+  .help-shot { break-inside: avoid; }
+}
