@@ -1,0 +1,28 @@
+.matrix-controls { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 1rem; align-items: end; margin: 2rem 0 1rem; }
+.matrix-controls > * { min-width: 0; }
+.matrix-scroll { max-width: 100%; overflow-x: auto; border: 1px solid #728683; background: #fffdf7; }
+.matrix-scroll:focus-visible { outline: 3px solid #d77938; outline-offset: 3px; }
+.model-matrix { border-collapse: collapse; width: 100%; min-width: 1050px; font-size: .95rem; line-height: 1.65; text-align: left; }
+.matrix-cell-label { display: none; }
+.model-matrix caption { text-align: left; padding: 1rem; background: #e3ede5; font-weight: bold; }
+.model-matrix th, .model-matrix td { padding: 1rem; border-bottom: 1px solid #c7d2c9; vertical-align: top; width: 20%; }
+.model-matrix thead { background: #163f40; color: #fff9ea; }
+.model-matrix th[scope="row"] { font-weight: normal; }
+.model-matrix code { display: block; margin: .6rem 0; overflow-wrap: anywhere; }
+.model-matrix p:last-child { margin-bottom: 0; }
+.model-matrix ul { padding-left: 1rem; }
+.model-matrix li { margin-bottom: .4rem; }
+.model-matrix tbody tr:nth-child(even) { background: #f0f4ed; }
+@media(max-width: 720px) { .matrix-controls { grid-template-columns: 1fr; } }
+@media(max-width: 1000px) {
+	.matrix-scroll { overflow: visible; border: 0; background: none; }
+	.model-matrix { display: block; min-width: 0; }
+	.model-matrix caption { display: block; border-radius: .4rem; margin-bottom: 1rem; }
+	.model-matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	.model-matrix tbody { display: grid; gap: 1.25rem; }
+	.model-matrix tbody tr { display: grid; border: 1px solid #9bada4; border-radius: .4rem; background: #fffef9; }
+	.model-matrix tbody th, .model-matrix tbody td { display: block; width: auto; min-width: 0; overflow-wrap: anywhere; padding: 1rem 1.25rem; }
+	.model-matrix tbody th { background: #e3ede5; font-size: 1.05rem; }
+	.model-matrix tbody td:last-child { border-bottom: 0; }
+	.matrix-cell-label { display: block; font-weight: 700; color: #163f40; margin-bottom: .5rem; }
+}

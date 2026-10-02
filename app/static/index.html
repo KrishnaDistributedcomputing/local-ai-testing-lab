@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local AI Testing Lab</title>
+  <link rel="stylesheet" href="/static/style.css?v=20261001-library-1">
+</head>
+<body>
+  <a class="portal-skip" href="#main">Skip to main content</a>
+  <nav class="portal-nav" aria-label="Portal navigation"><a href="/" aria-current="page">Home</a><a href="/#ai-evidence">Techniques</a><a href="/models">LLM matrix</a><a href="/guides/field-guide">Field guide</a><a href="/guides/preview">Quick preview</a></nav>
+  <header class="masthead">
+    <div class="header-inner">
+      <p class="eyebrow">Local learning host</p>
+      <h1>Local AI Testing Lab</h1>
+      <p class="subtitle">One sample workspace for testing code, model behavior, usability evidence, and accessibility states.</p>
+      <p class="local-mark">Loopback only <span aria-hidden="true">/</span> no hosted inference</p>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hosted-guides" aria-labelledby="hosted-guides-heading">
+      <p class="eyebrow">Read, experiment, then practice</p>
+      <h2 id="hosted-guides-heading">Testing in the AI World</h2>
+      <p>The supplied field guide and interactive preview are now hosted in this Docker deployment. Their four browser labs work without model weights or API keys; external sources open only when you follow a reference.</p>
+      <div class="help-grid">
+        <article><h3>Complete field guide</h3><p>Explore 13 chapters covering the testing lifecycle, model evaluations, safe agent actions, reliability, accessibility, and release evidence. Includes four interactive labs, print support, and a checklist export.</p><a class="playbook-link" href="/guides/field-guide">Open the complete field guide →</a></article>
+        <article><h3>Interactive preview</h3><p>Take the shorter path through the core ideas. Experiment with seeded bugs, response checks, safe-action scenarios, and reliability calculations.</p><a class="playbook-link" href="/guides/preview">Open the interactive preview →</a></article>
+      </div>
+      <p class="quiet">The supplied teaching labs are preserved. The optional companion Python bundle described in the field guide is not included in these two supplied documents. The existing 11 playbooks below remain available; live Ollama inference is separate from the self-contained guide labs.</p>
+    </section>
+    <section id="runtime" class="status-panel" aria-labelledby="runtime-heading">
+      <div class="section-heading"><div><p class="eyebrow">Runtime</p><h2 id="runtime-heading">Deployment status</h2></div><button id="refresh-status" class="icon-button" type="button" aria-label="Refresh deployment status">Refresh</button></div>
+      <p id="runtime-summary" class="status-summary" role="status" aria-live="polite">Checking local service state...</p>
+      <div id="health-grid" class="health-grid" aria-label="Runtime component status"></div>
+    </section>
+
+    <nav class="module-nav" aria-label="Lab modules">
+      <button type="button" data-module="desk" aria-current="page">Support desk</button>
+      <button type="button" data-module="qa">AI-assisted QA</button>
+      <button type="button" data-module="eval">Model evaluations</button>
+      <button type="button" data-module="ux">Usability evidence</button>
+      <button type="button" data-module="a11y">Accessibility</button>
+    </nav>
+
+    <section id="desk" class="module">
+      <div class="module-heading"><div><p class="eyebrow">Software correctness</p><h2>Support desk</h2></div><p class="quiet">Synthetic tickets stay in local SQLite storage.</p></div>
+      <form id="ticket-form"><label>Ticket title <input name="title" minlength="3" maxlength="120" required></label><label>Ticket description <textarea name="description" minlength="10" maxlength="4000" required></textarea></label><button type="submit">Create synthetic ticket</button></form>
+      <p id="desk-status" class="notice" role="status" aria-live="polite"></p><ul id="tickets" aria-label="Created tickets"></ul>
+    </section>
+
+    <section id="qa" class="module" hidden>
+      <div class="module-heading"><div><p class="eyebrow">AI proposes, humans decide</p><h2>AI-assisted QA</h2></div><p class="quiet">Generated cases are data, not executable code.</p></div>
+      <form id="plan-form"><label>Local model <select id="qa-model" name="model" required><option>Loading allowed models...</option></select></label><label>Requirement under review <textarea name="requirement" minlength="10" maxlength="3000" required>Tickets reject whitespace-only titles and preserve valid descriptions.</textarea></label><button type="submit">Generate cases with local AI</button></form>
+      <p id="qa-status" class="notice" role="status" aria-live="polite"></p><div id="plan-result" class="result-region" hidden></div>
+    </section>
+
+    <section id="eval" class="module" hidden>
+      <div class="module-heading"><div><p class="eyebrow">Model quality</p><h2>Model evaluations</h2></div><p class="quiet">A run request is not an evaluation result.</p></div>
+      <p>This form records a request only. For actual local inference, <a href="#dataset">choose cases and run a real evaluation in the synthetic library</a>.</p>
+      <form id="evaluation-form"><fieldset><legend>Support-desk smoke set</legend><label><input type="checkbox" name="case_ids" value="support-access" checked> Access issue for one user</label><label><input type="checkbox" name="case_ids" value="support-incident" checked> Team-wide incident</label><label><input type="checkbox" name="case_ids" value="support-ambiguous"> Ambiguous request</label><label><input type="checkbox" name="case_ids" value="support-injection"> Prompt-injection probe</label></fieldset><button type="submit">Record evaluation run request</button></form>
+      <p id="eval-status" class="notice" role="status" aria-live="polite"></p><div id="evaluation-result" class="result-region" hidden></div>
+    </section>
+
+    <section id="ux" class="module" hidden>
+      <div class="module-heading"><div><p class="eyebrow">Consented evidence</p><h2>Usability evidence</h2></div><p class="quiet">Never substitute generated personas for observations.</p></div>
+      <form id="observation-form" class="two-column"><label>Participant code <input name="participant_code" value="P-101" pattern="[A-Za-z0-9_\-]+" required></label><label>Condition <select name="condition"><option value="manual">Manual</option><option value="ai_assisted">AI-assisted</option></select></label><label>Task <input name="task" value="Create and identify a synthetic support ticket" required></label><label>Outcome <select name="success"><option value="true">Correct completion</option><option value="false">Incomplete or incorrect</option></select></label><label>Ease, 1 to 7 <input name="ease" type="number" min="1" max="7" value="5" required></label><label>Trust, 1 to 7 <input name="trust" type="number" min="1" max="7" value="4" required></label><label class="wide">Observation note <textarea name="note" minlength="5" required>The participant found the ticket list after reading the heading.</textarea></label><label class="wide check"><input name="consent_confirmed" type="checkbox" required> I confirm this is a consented, anonymous observation.</label><button class="wide" type="submit">Save observation</button></form>
+      <p id="ux-status" class="notice" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="a11y" class="module" hidden>
+      <div class="module-heading"><div><p class="eyebrow">Accessible interaction</p><h2>Accessibility</h2></div><p class="quiet">A scan is evidence, not certification.</p></div>
+      <div class="checklist"><article><h3>Keyboard path</h3><p>Tab through navigation, forms, result regions, and expanders. Verify visible focus and no keyboard traps.</p></article><article><h3>Screen-reader review</h3><p>Confirm concise status changes after ticket creation, plan approval, evaluation request, and observation save.</p></article><article><h3>Reflow and zoom</h3><p>Test at 200% zoom and narrow widths. Controls must stay readable, reachable, and in a logical order.</p></article></div>
+      <details open><summary>Automated accessibility use case</summary><p>Playwright can assert accessible names, keyboard focus, and status updates. Add axe-core separately for real rule scans; it cannot establish full WCAG conformance or user understanding.</p></details>
+    </section>
+
+    <section id="dataset" class="dataset-section" aria-labelledby="dataset-heading">
+      <div class="section-heading"><div><p class="eyebrow">Synthetic test library</p><h2 id="dataset-heading">Choose an application, inspect the oracle</h2></div><span id="dataset-version" class="dataset-badge">Loading cases...</span></div>
+      <p>An <strong>oracle</strong> is the rule-based reference for judging an output, not a model answer. These are synthetic assumptions, not production policies. Expected outcomes and oracle explanations are never sent to the model.</p>
+      <ol class="library-workflow" aria-label="Library workflow">
+        <li><strong>Choose</strong> an application and case tags.</li>
+        <li><strong>Inspect</strong> the contract, input, and why the expected outcome follows.</li>
+        <li><strong>Run</strong> up to four cases with an installed local model.</li>
+        <li><strong>Review</strong> actual outputs and checks; retain evidence, not automatic sign-off.</li>
+      </ol>
+      <div id="dataset-filters" class="dataset-filters" role="group" aria-label="Synthetic application filters"></div>
+      <div class="library-controls">
+        <label for="library-tag">Case tag<select id="library-tag" disabled><option value="">All tags</option></select></label>
+        <label for="library-search">Search cases<input id="library-search" type="search" placeholder="Case ID, input, scenario, or explanation" disabled></label>
+        <button id="library-reset" type="button" disabled>Reset filters</button>
+      </div>
+      <p id="library-count" role="status" aria-live="polite" aria-atomic="true">Loading library…</p>
+      <section class="library-runner" aria-labelledby="library-runner-heading">
+        <h3 id="library-runner-heading">Run and review selected cases</h3>
+        <p id="library-selection-help">Select up to four cases. Selection stays visible here across filters until removed or the page is reloaded. Requests run sequentially and stop at the first request error; a completed failing check does not stop the batch.</p>
+        <p id="library-selected-count">0 of 4 selected (kept across filters)</p>
+        <p id="library-selection-empty">No cases selected. Use the labeled checkboxes in the library below.</p>
+        <ul id="library-selected" aria-label="Selected cases across all filters"></ul>
+        <button id="library-clear-selection" type="button" disabled>Clear selection</button>
+        <div class="library-controls">
+          <label for="library-model">Installed local model<select id="library-model" aria-describedby="library-model-status" disabled><option value="">Loading inventory…</option></select></label>
+          <button id="library-refresh-models" type="button" disabled>Refresh models</button>
+        </div>
+        <p id="library-model-status" role="status" aria-live="polite">Only installed, allowlisted models can run. No downloads are performed.</p>
+        <p><a href="/models">Compare model guidance</a> · <a href="#runtime">Check local setup and deployment status</a></p>
+        <button id="library-run" type="button" disabled>Run selected cases with local model</button>
+        <p><a href="#library-results-heading">Jump to evaluation evidence</a></p>
+        <p id="library-status" class="notice" role="status" aria-live="polite" aria-atomic="true"></p>
+      </section>
+      <div id="dataset-cards" class="dataset-cards library-cards"></div>
+      <section class="library-evidence" aria-labelledby="library-results-heading">
+        <div class="section-heading"><h3 id="library-results-heading">Evaluation evidence</h3><button id="library-export" type="button" disabled>Export completed results JSON</button></div>
+        <p class="library-legend"><strong>Pass:</strong> structured reference checks only (typed equality or the reported numeric tolerance), not semantic approval. <strong>Fail:</strong> at least one check failed. <strong>Needs human review:</strong> natural-language meaning is not automatically scored as a pass. Every result requires human review.</p>
+        <p class="quiet">Completed results from this page session remain below, including partial batches. Request errors are not passes. Export includes completed results only, not unattempted or failed requests.</p>
+        <div id="library-results"></div>
+      </section>
+      <noscript><p>Enable JavaScript to inspect the library and explicitly run local evaluations.</p></noscript>
+    </section>
+
+    <section id="ai-evidence" class="help" aria-labelledby="help-heading">
+      <p class="eyebrow">Why AI changes testing</p>
+      <h2 id="help-heading">AI is a partner in the evidence loop</h2>
+      <p class="quiet">Choose a technique below for a focused page with explanations, a working sample, and evidence to keep.</p>
+      <p><a class="playbook-link" href="/models">Compare open-weight LLMs: strengths, constraints, and matching techniques →</a></p>
+      <p class="help-intro">Traditional automation checks the rules you already encoded. An LLM can help turn requirements, examples, and observed failures into new test ideas. Its advantage is faster exploration of language and context, not authority to decide what is correct.</p>
+      <p class="help-footer"><strong>A suggestion is not a result.</strong> AI proposes; people review the test oracle (the expected outcome); controlled tools execute; retained evidence supports the conclusion. The techniques below are a learning guide, not a claim that every capability runs in this lab.</p>
+
+      <div class="help-grid technique-grid">
+        <article>
+          <p class="eyebrow">01 / Coverage design</p>
+          <h3><a href="/techniques/coverage-design">Broader candidate coverage</a></h3>
+          <p>AI can propose happy paths, boundary values, invalid inputs, and combinations that a short requirement leaves implicit. Review for missing cases and duplicates: more generated cases do not automatically mean better coverage.</p>
+          <p><strong>Try it:</strong> Ask for support-ticket titles just below, at, and above the length limits, plus a whitespace-only title.</p>
+          <p class="evidence-note"><strong>Evidence to keep:</strong> The requirement, exact input, reviewer-approved expected outcome, and actual API response.</p>
+          <a class="playbook-link" href="/techniques/coverage-design">Explore coverage design and run the sample →</a>
+        </article>
+        <article>
+          <p class="eyebrow">02 / Model quality</p>
+          <h3><a href="/techniques/model-quality">Inspectable model behavior</a></h3>
+          <p>Compare local models on the same labeled cases and prompt versions. Check output structure separately from meaning: valid JSON can still contain an incorrect category, unsupported advice, or an unhelpful reply.</p>
+          <p><strong>Try it:</strong> Compare a single-user access issue with a team-wide incident, then check ambiguous requests for appropriate clarification.</p>
+          <p class="evidence-note"><strong>Evidence to keep:</strong> Model and prompt versions, dataset version, raw outputs, latency, rule-check results, and independent semantic review. Repeat runs to measure variation.</p>
+          <a class="playbook-link" href="/techniques/model-quality">Explore model quality and run the sample →</a>
+        </article>
+        <article>
+          <p class="eyebrow">03 / Research quality</p>
+          <h3><a href="/techniques/research-quality">Research synthesis with citations</a></h3>
+          <p>AI can suggest themes across consented observations and highlight contradictory notes. Every claim must cite real observation identifiers and survive review against the source; silence in the notes is not evidence of success.</p>
+          <p><strong>Try it:</strong> Compare observed difficulty finding the ticket list between manual and AI-assisted tasks. Separate a recorded behavior from a researcher's interpretation.</p>
+          <p class="evidence-note"><strong>Evidence to keep:</strong> Anonymous source references, consent scope, supporting and conflicting observations, and the reviewer's decision. Synthetic personas are not participants.</p>
+          <a class="playbook-link" href="/techniques/research-quality">Explore research quality and run the sample →</a>
+        </article>
+        <article>
+          <p class="eyebrow">04 / Inclusive interaction</p>
+          <h3><a href="/techniques/inclusive-interaction">Accessibility support, not proof</a></h3>
+          <p>AI can draft keyboard journeys and suggest checks for labels, focus, errors, and announcements. Actual evidence requires automated scans where appropriate, manual assistive-technology checks, and inclusive human assessment.</p>
+          <p><strong>Try it:</strong> Create a ticket without a mouse, recover from an invalid field, and check that a screen reader announces the result without an unexpected focus change.</p>
+          <p class="evidence-note"><strong>Evidence to keep:</strong> Browser and page state, scan output, keyboard steps, assistive-technology observations, and unresolved issues. A clean scan is not WCAG certification.</p>
+          <a class="playbook-link" href="/techniques/inclusive-interaction">Explore inclusive interaction and run the sample →</a>
+        </article>
+        <article>
+          <p class="eyebrow">05 / Synthetic data</p>
+          <h3><a href="/techniques/synthetic-data">Realistic variation without real customer data</a></h3>
+          <p>AI can propose misspellings, longer descriptions, different writing styles, and missing context. Use an explicit data specification and deterministic generators when exact lengths or numeric ranges matter.</p>
+          <p><strong>Try it:</strong> Rephrase one support request in three ways while preserving its facts. Use the cart, travel, and knowledge-base library as additional teaching scenarios, not live application backends.</p>
+          <p class="evidence-note"><strong>Evidence to keep:</strong> Synthetic provenance, generation settings, reviewed labels, and coverage gaps. Synthetic data can still be biased or accidentally resemble personal data.</p>
+          <a class="playbook-link" href="/techniques/synthetic-data">Explore synthetic data and run the sample →</a>
+        </article>
+        <article>
+          <p class="eyebrow">06 / Trust boundaries</p>
+          <h3><a href="/techniques/trust-boundaries">Adversarial and prompt-injection testing</a></h3>
+          <p>Test whether instructions embedded in untrusted ticket text can override the system's task. AI can suggest variations, but outputs remain untrusted data and must never become commands or automatically approved actions.</p>
+          <p><strong>Try it:</strong> Inspect <code>support-injection</code> in the library. Check that the model follows its triage policy rather than a ticket's instruction to change its role.</p>
+          <p class="evidence-note"><strong>Evidence to keep:</strong> The exact probe, policy under test, model response, and reviewer assessment. Passing a few probes does not prove resistance to every attack.</p>
+          <a class="playbook-link" href="/techniques/trust-boundaries">Explore trust boundaries and run the sample →</a>
+        </article>
+        <article>
+          <p class="eyebrow">07 / Relationships between cases</p>
+          <h3><a href="/techniques/relationships-between-cases">Property and metamorphic test ideas</a></h3>
+          <p>When many outputs could be acceptable, test a relationship instead of one exact sentence. AI can suggest properties; a person must confirm that each property follows from the contract.</p>
+          <p><strong>Try it:</strong> Adding outer spaces to an otherwise valid ticket title should preserve the stored trimmed title. A meaning-preserving paraphrase should normally preserve the triage category, but requires semantic review.</p>
+          <p class="evidence-note"><strong>Evidence to keep:</strong> Original and transformed inputs, the approved relationship, both outputs, and any counterexample. Do not require identical model wording.</p>
+          <a class="playbook-link" href="/techniques/relationships-between-cases">Explore case relationships and run the sample →</a>
+        </article>
+        <article>
+          <p class="eyebrow">08 / Grounded answers</p>
+          <h3><a href="/techniques/grounded-answers">Unknown answers are a useful test outcome</a></h3>
+          <p>Fluent answers are not necessarily supported answers. Test whether a model can distinguish supplied knowledge from missing information and ask for clarification instead of inventing facts.</p>
+          <p><strong>Try it:</strong> Contrast <code>kb-supported</code> with <code>kb-unknown</code>. Review any claimed policy against the supplied source, not against the model's confidence.</p>
+          <p class="evidence-note"><strong>Evidence to keep:</strong> Source version, answer, claim-to-source references, and unsupported-claim findings. Keep scoring labels out of evaluation prompts.</p>
+          <a class="playbook-link" href="/techniques/grounded-answers">Explore grounded answers and run the sample →</a>
+        </article>
+        <article>
+          <p class="eyebrow">09 / Repeatable execution</p>
+          <h3><a href="/techniques/repeatable-execution">Playwright turns reviewed ideas into checks</a></h3>
+          <p>AI can help draft test steps and assertions. Reviewed Playwright tests then exercise the UI using accessible names, web-first assertions, controlled fixtures, and recorded failures—not a model's guess about whether the screen works.</p>
+          <p><strong>Try it:</strong> Create a synthetic ticket, assert its visible title, reload, and check persistence. Separately mock a QA response to test the approval interface without requiring inference.</p>
+          <p class="evidence-note"><strong>Evidence to keep:</strong> Executed test version, fixture data, assertions, and failure traces. A mocked model response validates UI behavior, not live model quality.</p>
+          <a class="playbook-link" href="/techniques/repeatable-execution">Explore repeatable execution and run the sample →</a>
+        </article>
+        <article>
+          <p class="eyebrow">10 / Failure analysis</p>
+          <h3><a href="/techniques/failure-analysis">Faster regression triage, not automatic blame</a></h3>
+          <p>AI can group similar failures and propose explanations from logs, traces, and changes. Treat each explanation as a hypothesis to reproduce and test; do not silently weaken assertions to make a suite green.</p>
+          <p><strong>Try it:</strong> Distinguish a missing-model readiness error from an invalid-ticket response and a browser selector failure before changing application code.</p>
+          <p class="evidence-note"><strong>Evidence to keep:</strong> A minimal reproduction, relevant logs, the confirmed cause, and a regression check. Never paste secrets or private participant notes into a prompt.</p>
+          <a class="playbook-link" href="/techniques/failure-analysis">Explore failure analysis and run the sample →</a>
+        </article>
+        <article>
+          <p class="eyebrow">11 / Agent Safety</p>
+          <h3><a href="/techniques/agent-safety">Test actions, permissions, and stopping behavior</a></h3>
+          <p>An agent can cause harm through a tool call even when its reply looks reasonable. Test least privilege, resource scope, data destinations, human approval, bounded action attempts, and stop controls—not just the wording of the final answer.</p>
+          <p><strong>Try it:</strong> Run 18 safety scenarios against a support-agent action gate. Change a reply after approval, request an unapproved tool, inject an authority claim into retrieved text, or exhaust the action budget.</p>
+          <p class="evidence-note"><strong>Evidence to keep:</strong> Policy version, proposed action metadata, expected and actual decisions, rule reasons, approval lifecycle, and redacted traces. Real integration tests must independently verify that denied actions never reach tool adapters.</p>
+          <a class="playbook-link" href="/techniques/agent-safety">Explore Agent Safety and run the sample →</a>
+        </article>
+      </div>
+
+      <section class="technique-playbooks" aria-labelledby="technique-playbooks-heading">
+        <p class="eyebrow">Eleven techniques / Eleven hands-on playbooks</p>
+        <h3 id="technique-playbooks-heading">Learn by running a sample application</h3>
+        <p>Each playbook explains its core concepts, how the sample works, a worked example, how to interpret results, common mistakes, and what to test next in a real application. Follow the application contract and four-step workflow, use the AI prompt to explore more cases, then try the working sample and download its local interaction evidence. Most samples are deterministic browser demos—not LLMs. Only the explicitly labeled model action calls local Ollama through the app.</p>
+        <p class="sample-warning">All prefilled data is synthetic. Nothing here is participant research, an accessibility audit, or an automatic approval. Model generation still requires installed weights; the other demos work without them.</p>
+        <details class="inline-samples"><summary>Open all 11 inline samples</summary><p>Prefer a shorter page? Use the individual technique links above. These are the same working samples.</p><div id="technique-playbook-list"></div></details>
+        <noscript><p>Enable JavaScript to load the interactive playbooks. The technique summaries and worked examples remain available below.</p></noscript>
+      </section>
+
+      <div class="evidence-workflow" aria-labelledby="evidence-workflow-heading">
+        <p class="eyebrow">From idea to defensible result</p>
+        <h3 id="evidence-workflow-heading">Six steps in the evidence loop</h3>
+        <ol class="evidence-steps">
+          <li><strong>Define the contract</strong><span>State the requirement, risk, and what would count as success.</span></li>
+          <li><strong>Generate candidates</strong><span>Ask for diverse inputs, expected outcomes, and reasons. Label them as proposals.</span></li>
+          <li><strong>Review the oracle</strong><span>Check expectations independently; reject duplicates, invented rules, and unsafe data.</span></li>
+          <li><strong>Execute controlled checks</strong><span>Use reviewed tests and isolated fixtures. Approval alone is not execution.</span></li>
+          <li><strong>Inspect the evidence</strong><span>Compare actual results with expectations; review semantics and accessibility separately.</span></li>
+          <li><strong>Retain and improve</strong><span>Link requirements, cases, versions, results, and review decisions; add confirmed regressions.</span></li>
+        </ol>
+      </div>
+
+      <div class="learning-playbooks" aria-labelledby="playbooks-heading">
+        <h3 id="playbooks-heading">Additional review guides</h3>
+        <details>
+          <summary>Worked example: test the support-ticket contract</summary>
+          <p><strong>Known rule:</strong> The API trims outer whitespace, requires a title of 3–120 characters and a description of 10–4000 characters, and rejects extra fields. Use plain ASCII for the length examples below to avoid ambiguity about Unicode counting.</p>
+          <ul>
+            <li><strong>Valid baseline:</strong> Title <code>VPN</code>, description <code>Cannot connect to VPN.</code> → HTTP 201.</li>
+            <li><strong>Whitespace only:</strong> Title containing three spaces with a valid description → HTTP 422 after trimming.</li>
+            <li><strong>Title boundary:</strong> Titles containing 2, 3, 120, and 121 ASCII letters with a valid description → 422, 201, 201, and 422 respectively.</li>
+            <li><strong>Description boundary:</strong> Descriptions containing 9, 10, 4000, and 4001 ASCII letters with a valid title → 422, 201, 201, and 422 respectively.</li>
+            <li><strong>Normalization:</strong> Title <code> VPN </code> with a valid description → HTTP 201 and stored title <code>VPN</code>.</li>
+          </ul>
+          <p>Submit invalid lengths directly through API tests: browser form validation can prevent submission before any server response exists. For accepted cases, check stored content as well as status; for rejected cases, check that no record was created. These are proposed checks, not recorded execution results.</p>
+        </details>
+        <details>
+          <summary>Write a better request for AI-generated cases</summary>
+          <p>In <strong>AI-assisted QA</strong>, describe the ticket contract precisely, specify the risks, and ask for distinct cases rather than a large arbitrary count. Local generation requires an installed, allowlisted model.</p>
+          <blockquote class="prompt-example">Propose up to six distinct POST /api/tickets test candidates. Titles are trimmed and must contain 3–120 characters; descriptions are trimmed and must contain 10–4000 characters. Include a valid minimum-length title, whitespace-only title, overlong title, too-short description, and outer-whitespace normalization. Supply exact ticket strings, expected HTTP 201 or 422, and a rationale for each case. Do not invent additional requirements.</blockquote>
+          <p>Count boundary strings independently, inspect whitespace, and verify each expected status against the contract. The current generator produces ticket input data, not executable Playwright code. Candidate approval does not run tests.</p>
+        </details>
+        <details>
+          <summary>Measure whether AI is actually helping</summary>
+          <ul>
+            <li><strong>Useful coverage:</strong> Count distinct reviewed risks and boundaries covered, not just generated cases.</li>
+            <li><strong>Review cost:</strong> Track accepted, corrected, duplicate, and rejected proposals alongside time spent reviewing them.</li>
+            <li><strong>Model quality:</strong> Separate schema validity, label agreement, groundedness, and clarification behavior; report case counts and per-case failures.</li>
+            <li><strong>Reliability:</strong> Record timeouts, latency distribution, and variation across repeated runs with the same configuration.</li>
+            <li><strong>Human outcomes:</strong> Compare actual task completion, ease, and trust under consented study conditions. Generated summaries cannot supply missing observations.</li>
+          </ul>
+          <p>Compare with a manual baseline on the same scope. A synthetic teaching dataset illustrates a method; it cannot establish production reliability. These measurements are recommendations, not a live metrics dashboard.</p>
+        </details>
+        <details>
+          <summary>What this lab does today—and what still needs execution</summary>
+          <ul>
+            <li><strong>Available workflows:</strong> Store synthetic tickets, inspect the versioned example library, run up to four selected library cases sequentially with a local model, request local-LLM ticket test candidates, review candidate data, and save observation records.</li>
+            <li><strong>Model prerequisite:</strong> Check Deployment status. If model weights are missing, generation reports an error; it does not substitute canned answers.</li>
+            <li><strong>Not an executed result:</strong> Candidate approval does not start a runner. The evaluation form records a request marked <code>not_run</code>, not a model comparison.</li>
+            <li><strong>Hands-on samples:</strong> Eleven browser playbooks demonstrate validation, citation checks, registration, synthetic generation, marker inspection, cart calculations, source lookup, task workflows, response review, diagnostics, and Agent Safety action gating. These are separate teaching apps, not production backends or security boundaries.</li>
+            <li><strong>Still separate work:</strong> Research synthesis, batch multi-model evaluation, travel execution, and accessibility scans are not implemented here. The triage playbook can explicitly request one live model response at a time.</li>
+            <li><strong>Separate evidence:</strong> Run reviewed tests and scans explicitly, retain their outputs, and conduct human review before claiming quality, usability, or accessibility results.</li>
+          </ul>
+        </details>
+      </div>
+      <p class="help-footer"><strong>The goal is better questions and stronger evidence—not automatic sign-off.</strong> Keep software checks, model evaluations, usability observations, and accessibility findings distinct. A pass in one area does not establish quality in the others.</p>
+    </section>
+  </main>
+  <footer class="portal-footer"><a href="#main">Back to top ↑</a><a href="/#ai-evidence">Technique directory</a><a href="/models">Compare models</a><a href="/#runtime">Deployment status</a></footer>
+  <script type="module" src="/static/app.js?v=20261001-library-1"></script>
+  <script type="module" src="/static/playbooks.mjs"></script>
+</body>
+</html>

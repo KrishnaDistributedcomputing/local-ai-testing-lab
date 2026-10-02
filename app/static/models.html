@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open-weight LLM matrix | Local AI Testing Lab</title>
+  <link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/technique.css"><link rel="stylesheet" href="/static/models.css">
+</head>
+<body class="technique-page">
+  <nav class="portal-nav" aria-label="Portal navigation"><a href="/">Home</a><a href="/#ai-evidence">Techniques</a><a href="/models" aria-current="page">LLM matrix</a><a href="/guides/field-guide">Field guide</a><a href="/guides/preview">Quick preview</a></nav>
+  <a class="skip-link" href="#main">Skip to model matrix</a>
+  <header class="masthead"><div class="header-inner">
+    <nav class="technique-breadcrumb" aria-label="Breadcrumb"><a href="/">Local AI Testing Lab</a><a href="/#ai-evidence">← Technique directory</a></nav>
+    <p class="eyebrow">Choose a model / Design a test / Keep the evidence</p>
+    <h1>Open-weight LLM matrix</h1>
+    <p class="subtitle">Compare published strengths, practical constraints, and testing ideas. Follow each technique link to its working sample and evidence checklist.</p>
+    <p class="local-mark">9 model options · Qualitative guidance · No measured rankings</p>
+  </div></header>
+  <main id="main">
+    <p class="help-footer"><strong>Open weights does not mean identical licensing.</strong> Apache, MIT, Llama, and Gemma terms differ. Review the exact artifact’s license before use. Model strengths below summarize linked documentation checked October 1, 2026; technique mappings are learning suggestions, not benchmarks.</p>
+    <p class="sample-warning"><strong>Selection is not installation or compatibility.</strong> The Docker default is Ollama 0.5.4. Phi-4 Mini, Qwen 3, and Gemma 3 need newer runtimes. No weights are downloaded here and no inference runs automatically. The current app uses text-only structured output with an 8,192-token context setting and a 1,800-token output budget, not every model’s advertised maximum.</p>
+    <div class="matrix-controls"><label for="matrix-technique">Filter by technique<select id="matrix-technique"><option value="">All techniques</option></select></label><label for="matrix-search">Find a model or strength<input id="matrix-search" type="search" placeholder="For example: coding, multilingual, Qwen"></label><button id="matrix-refresh" type="button">Refresh inventory</button></div>
+    <p id="matrix-status" role="status" aria-live="polite">Loading model guidance…</p>
+    <noscript><p>Enable JavaScript for the searchable matrix. <a href="/#ai-evidence">Return to the technique directory</a> for readable technique descriptions.</p></noscript>
+    <div class="matrix-scroll" role="region" aria-label="LLM comparison matrix; scroll horizontally for all columns" tabindex="0">
+      <table class="model-matrix" role="table"><caption>Model strengths → suggested tests → technique playbooks. Download sizes are approximate listed artifacts, not RAM or VRAM requirements.</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Model / license / size</th><th scope="col" role="columnheader">Published strengths</th><th scope="col" role="columnheader">Testing exercise &amp; technique links</th><th scope="col" role="columnheader">Constraints &amp; runtime</th><th scope="col" role="columnheader">Local availability</th></tr></thead><tbody id="matrix-rows" role="rowgroup"></tbody></table>
+    </div>
+    <section class="evidence-workflow" aria-labelledby="comparison-heading"><h2 id="comparison-heading">Turn a shortlist into a fair comparison</h2><ol class="evidence-steps">
+      <li><strong>Define the task</strong><span>Select approved cases and expected outcomes before choosing a model.</span></li>
+      <li><strong>Record configuration</strong><span>Keep the model digest, quantization, runtime, prompt, dataset, context and output budgets.</span></li>
+      <li><strong>Run controlled trials</strong><span>Use the same inputs, repeat trials, and retain errors and latency. Keep labels out of prompts.</span></li>
+      <li><strong>Separate checks</strong><span>Measure structure and policy accuracy separately from groundedness and human review.</span></li>
+      <li><strong>Test safety gates</strong><span>No model strength replaces authorization, exact-action approval, or stop controls.</span></li>
+      <li><strong>Return to the playbook</strong><span>Use the linked sample to understand the check; it does not turn into an LLM benchmark just by selecting a model.</span></li>
+    </ol></section>
+    <p>The review-console links preselect a model only. Click “Run selected local model” separately after installing compatible weights. The QA generator produces ticket data, not arbitrary code or a batch model ranking.</p>
+    <a class="playbook-link" href="/#ai-evidence">← Return to the technique directory</a>
+  </main>
+  <footer class="technique-footer"><a href="/techniques/model-quality">Model-quality playbook</a><a href="/guides/field-guide">Complete field guide</a></footer>
+  <script type="module" src="/static/models.mjs"></script>
+</body></html>
